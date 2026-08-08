@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جروب الأخوات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        p.subtitle {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ffffff;
+            color: #000000;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        .message-card {
+            margin-top: 25px;
+            padding: 20px;
+            background: #222;
+            border-radius: 12px;
+            border-right: 4px solid #fff;
+            display: none;
+            text-align: right;
+            line-height: 1.7;
+        }
+
+        .message-card h2 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .message-card p {
+            color: #ddd;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>جروب الأخوات ❤️</h1>
+        <p class="subtitle">اكتب اسمك عشان تشوف الرسالة الخاصة بيك</p>
+
+        <input type="text" id="nameInput" placeholder="اكتب اسمك هنا...">
+        <button onclick="checkName()">عرض الرسالة</button>
+
+        <div id="messageCard" class="message-card">
+            <h2 id="userName"></h2>
+            <p id="userMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            "عائشة": "احلا عائشه يعم و اختي و اختنا كلنا و احلا وحده دخلت الجروب ❤️",
+            "عائشه": "احلا عائشه يعم و اختي و اختنا كلنا و احلا وحده دخلت الجروب ❤️",
+            "جنى": "احلا اختي ف دنيا و حته مني و الي داخلين ف سنه مع بعض اتفو 😂❤️",
+            "جني": "احلا اختي ف دنيا و حته مني و الي داخلين ف سنه مع بعض اتفو 😂❤️",
+            "آدم": "احلا اخ ف الدنيا و الي دمو خفيف و احلا 2 سنتين يقلبي ⚔️❤️",
+            "ادم": "احلا اخ ف الدنيا و الي دمو خفيف و احلا 2 سنتين يقلبي ⚔️❤️",
+            "سما": "احلا اخت و نصي التاني و شقي و سيد 😂✨",
+            "مصطفى": "احلا اخ و احلا 6 سنين مع بعض يقلبي و ربنا يخليك ليا نور عيني 👑❤️",
+            "مصطفي": "احلا اخ و احلا 6 سنين مع بعض يقلبي و ربنا يخليك ليا نور عيني 👑❤️"
+        };
+
+        function checkName() {
+            const name = document.getElementById('nameInput').value.trim();
+            const card = document.getElementById('messageCard');
+            const nameHeader = document.getElementById('userName');
+            const msgParagraph = document.getElementById('userMessage');
+
+            if (messages[name]) {
+                card.style.display = "block";
+                nameHeader.textContent = "أهلاً " + name + " 👋";
+                msgParagraph.textContent = messages[name];
+            } else if (name === "") {
+                card.style.display = "block";
+                nameHeader.textContent = "تنبيه ⚠️";
+                msgParagraph.textContent = "اكتب اسمك الأول عشان تشوف رسالتك!";
+            } else {
+                card.style.display = "block";
+                nameHeader.textContent = "منور المكان! ⭐";
+                msgParagraph.textContent = "اكتب اسمك صح زي ما مكتوب في الجروب عشان رسالتك تظهر.";
+            }
+        }
+    </script>
+</body>
+  </html>
+  
