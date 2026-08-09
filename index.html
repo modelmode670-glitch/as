@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحتنا الخاصة ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0d0005;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #18030a;
+            border: 1px solid #4a0e17;
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 0, 76, 0.2);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #ff2a5f;
+        }
+
+        p.subtitle {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: #ff7597;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #250811;
+            border: 2px solid #521120;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff2a5f;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff0040, #ff4070);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 0, 64, 0.4);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .message-card {
+            margin-top: 25px;
+            padding: 20px;
+            background: #250811;
+            border-radius: 12px;
+            border-right: 4px solid #ff2a5f;
+            display: none;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .message-card h2 {
+            font-size: 1.3rem;
+            color: #ff2a5f;
+            margin-bottom: 10px;
+        }
+
+        .message-card p {
+            color: #eee;
+            font-size: 1.05rem;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>سر بيني وبينك ❤️🔥</h1>
+        <p class="subtitle">عشان تشوفي الرسالة السرية اكتب أسمائنا صح</p>
+
+        <div class="input-group">
+            <label>اسمك أنتِ:</label>
+            <input type="text" id="herName" placeholder="اكتبي اسمك هنا...">
+        </div>
+
+        <div class="input-group">
+            <label>اسمي أنا:</label>
+            <input type="text" id="hisName" placeholder="اكتبي اسمي هنا...">
+        </div>
+
+        <button onclick="checkAccess()">افتحي الرسالة 🔥</button>
+
+        <p id="errorMsg" class="error-msg">الأسماء مش مضبوطة! اتأكدي من الكتابة صح 😉</p>
+
+        <div id="messageCard" class="message-card">
+            <h2 id="msgTitle"></h2>
+            <p id="msgText">
+                بصي بقى.. أنا مبقتش قادر أداري ولا أستحمل جمالك ورقتك دي خالص 😉🔥<br><br>
+                انتِ مش بس خطفتِ قلبي وعقلي، انتِ سكنتِ في روحي وخليتيني مش شايف ولا متخيل ست في الدنيا غيرك.. كل تفصيلة فيكي بتجنني بتدوبني فيكي أكتر.<br><br>
+                نفسي أضمك في حضن دافي وأقفل عليكي ومخليش حد في الدنيا يشوفك غيري، وأسرح في عينيكي وأنا باسك من كل مكان فيكي.. وأوريكي حبي الشديد ليكي بيبقى عامل إزاي لما نكون لوحدنا من غير أي حدود..<br><br>
+                بموت فيكي وفي شقاوتك، وربنا يخليكي ليا وما يحرمكِش مني ولا من حنيتي وقلة أدبي معاكي يا أحلى وأطعم حاجة في حياتي كلها! ❤️🔥😈
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // الأسماء المسموح بها للدخول (منة ومحمود)
+        const allowedHerNames = ["منه", "منة", "Menna", "Mennah", "حبيبتي"]; 
+        const allowedHisNames = ["محمود", "Mahmoud", "Mahmod", "حبيبي"];
+
+        function checkAccess() {
+            const herInput = document.getElementById('herName').value.trim();
+            const hisInput = document.getElementById('hisName').value.trim();
+            const card = document.getElementById('messageCard');
+            const error = document.getElementById('errorMsg');
+            const title = document.getElementById('msgTitle');
+
+            const isHerValid = allowedHerNames.some(name => name.toLowerCase() === herInput.toLowerCase());
+            const isHisValid = allowedHisNames.some(name => name.toLowerCase() === hisInput.toLowerCase());
+
+            if (isHerValid && isHisValid) {
+                error.style.display = "none";
+                card.style.display = "block";
+                title.textContent = "يا روح قلبي وحياتي 🔥❤️";
+            } else {
+                card.style.display = "none";
+                error.style.display = "block";
+            }
+        }
+    </script>
+</body>
+  </html>
+  
